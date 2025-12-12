@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Community Website</title>
+    <style>
+        .page-wrapper {
+            max-width: 1300px;   /* You can change to 1200, 1100, etc */
+            margin: 0 auto;      /* Center align entire page */
+            padding: 0 20px;     /* Side padding on all devices */
+            box-sizing: border-box;
+        }
+
+	.site-header {
+    position: relative;
+    background: url('top.jpg') center/cover no-repeat, #005bbb;
+    color: white;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+/* Logo in Header (Left-Aligned Circle) */
+.header-logo {
+    position: absolute;
+    left: 40px;      /* adjust spacing from left side */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+        .site-footer {
+    position: relative;
+    background: #003f7f; /* Same deep blue tone as nav/header theme */
+    color: white;
+    text-align: center;
+    padding: 35px 10px;
+    margin-top: 30px;
+}
+
+/* Footer Logo (Left aligned like header) */
+.footer-logo {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* Ensure Links in Footer Match Style */
+.site-footer a {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: bold;
+}
+.site-footer a:hover {
+    text-decoration: underline;
+} 
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+
+        header {
+            background: url('top.jpg') center/cover no-repeat, #005bbb;
+            color: White;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav {
+            background-color: #003f7f; 
+            display: flex;
+            justify-content: center;
+        }
+        
+        nav {
+    background-color: #003f7f;
+}
+
+nav ul.menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+}
+
+nav ul.menu > li {
+    position: relative;
+}
+
+nav ul.menu > li > a {
+    color: white;
+    text-decoration: none;
+    padding: 14px 20px;
+    display: block;
+    font-weight: bold;
+}
+
+nav ul.menu > li:hover {
+    background-color: #002f5a;
+}
+
+/* === First level dropdown === */
+.dropdown-content {
+    display: none;
+    list-style:none;
+    position: absolute;
+    background-color: #FF9800;
+    min-width: 180px;
+    top: 48px;
+    left: 0;
+    padding: 0;
+    z-index: 9999;
+}
+
+.dropdown-content li a {
+    padding: 12px;
+    display: block;
+    color: white;
+    text-decoration: none;
+}
+
+.dropdown-content li a:hover {
+    background-color: #002f5a;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+/* === Second level dropdown (Advertisements) === */
+.sub-dropdown {
+    position: relative;
+   
+}
+
+.sub-dropdown-content {
+    display: none;
+    list-style:none;
+    position: absolute;
+    background-color: #FF9800;
+    left: 180px; 
+    top: 0;
+    min-width: 180px;
+    padding: 0;
+}
+
+.sub-dropdown-content li a {
+    padding: 12px;
+    display: block;
+}
+
+.sub-dropdown:hover .sub-dropdown-content {
+    display: block;
+}  
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 14px 20px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            background-color: #002f5a;
+        }
+
+        .news-horizontal {
+            background-color: #ffffff;
+            padding: 10px;
+            overflow: hidden;
+            border-bottom: 2px solid #ccc;
+            position: relative;
+        }
+
+        .news-horizontal .track {
+            display: inline-block;
+            white-space: nowrap;
+            animation: scroll 25s linear infinite;
+        }
+
+        .news-horizontal:hover .track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .container {
+            display: flex;
+            height: calc(100vh - 170px);
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .left-section {
+            width: 30%;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-section h2 {
+            color: #003f7f;
+            margin: 0 0 8px 0;
+        }
+
+        .right-section {
+            width: 70%;
+            background: white;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+        }
+
+        .right-section h2 {
+            color: #003f7f;
+        }
+
+        /* Vertical auto-scroll */
+        .vertical-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vertical-track {
+            display: flex;
+            flex-direction: column;
+            animation: scrollY 18s linear infinite;
+        }
+
+        .vertical-wrapper:hover .vertical-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scrollY {
+            0% { transform: translateY(100%); }
+            100% { transform: translateY(-100%); }
+        }
+
+        .left-section::before,
+        .left-section::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 30px;
+            pointer-events: none;
+        }
+
+        .left-section::before {
+            top: 0;
+            background: linear-gradient(to bottom, rgba(244,244,244,1), rgba(244,244,244,0));
+        }
+
+        .left-section::after {
+            bottom: 0;
+            background: linear-gradient(to top, rgba(244,244,244,1), rgba(244,244,244,0));
+        }
+
+        .top-news .vertical-track {
+            animation-duration: 28s !important;
+        }
+
+        .bottom-news .vertical-track {
+            animation-duration: 18s !important;
+        }
+
+        /* Slideshow styles */
+        .slideshow {
+            position: relative;
+            width: 100%;
+            /*height: 200px;*/
+            aspect-ratio: 16/9;  
+            overflow: hidden;
+            border-radius: 6px;
+            margin-top: 15px;
+        }
+        .slide-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s ease;
+        }
+        .slide-track img {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* prevents distortion*/
+            background : #000;
+        }
+
+        /* Dot Navigation */
+        .dots {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 6px;
+        }
+        .dots span {
+            width: 10px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .dots .active {
+            background: #003f7f;
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 800px) {
+            .container { flex-direction: column; height: auto; }
+            .left-section, .right-section { width: 100%; }
+            .slideshow { height: 180px; }
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrapper">
+<header class="site-header">
+    <img src="logo.png" alt="Union Logo" class="logo header-logo">
+    <h1>IIT Roorkee Employees Union</h1>
+</header>
+
+<nav>
+    <ul class="menu">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Members</a></li>
+        <li><a href="#">Achievements</a></li>
+        <li><a href="#">Events</a></li>
+
+        <li class="dropdown">
+            <a href="#">Downloads ▾</a>
+            <ul class="dropdown-content">
+                <li><a href="#">Forms</a></li>
+                <li><a href="#">Notifications</a></li>
+
+                <li class="sub-dropdown">
+                    <a href="#">Advertisements ▸</a>
+                    <ul class="sub-dropdown-content">
+                        <li><a href="#">Recruitment</a></li>
+                        <li><a href="#">Promotion</a></li>
+                        <li><a href="#">HAC</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+<div class="news-horizontal">
+    <div class="track">
+        <span style="color:tomato">Congratulations to Selected Group B and C Candidates..</span>
+        <span style="color:tomato"> IIT Roorkee Employees Union Welcomes you to IITR Community</span>
+        <span style="color:blue"><a href="updates/result2025.pdf">Click here for Recruitment Result-2025</a></span>  
+</div>
+</div>
+
+<div class="container">
+    <div class="left-section" style="--top-height:48%; --bottom-height:48%; position:relative;">
+        <h2 style="color:#003f7f; margin-top:0;">Latest News</h2>
+
+        <h3 style="display:flex; align-items:center; gap:6px; color:#003f7f; margin:5px 0 3px 0;">📢 Announcements</h3>
+        <div class="vertical-wrapper top-news" style="height:var(--top-height); margin-bottom:12px; position:relative; overflow:hidden; background:#e3f2fd; padding:6px; border-radius:6px;">
+            <div class="vertical-track">
+                <p style="color:tomato"><b><i><ins>OUR ACHIEVEMENTS</ins></i></b></p>
+
+                <p style="color:#003f7f"><b>A1: Lien Restored and approved from BoG...</b></p>
+                <p style="color:#003f7f"><b>A2: Regular appointment of Ms. Deepa w/o Deceased Shri Sharad Panwar...</b></p>
+                <p style="color:#003f7f"><b>A3: 5 Days Vacation Leave for Non-Teaching Employees...</b></p>
+		<p style="color:#003f7f"><b>A4: Re-appointment of Shri Amit Kumar, JLA...</b></p>
+		<p style="color:#003f7f"><b>A5: Staff Nurse upgradation to 4600 GP from 4200 GP w.e.f 2006...</b></p>
+		<p style="color:#003f7f"><b>A6: Internal Assessment and retraction issue resolved which benefitted 157 employees...</b></p>
+            </div>
+        </div>
+
+        <h3 style="display:flex; align-items:center; gap:6px; color:#003f7f; margin:5px 0 3px 0;">📰 Important Union Letters</h3>
+        <div class="vertical-wrapper bottom-news" style="height:var(--bottom-height); position:relative; overflow:hidden; background:#fff9c4; padding:6px; border-radius:6px;">
+            <div class="vertical-track">
+                <p><b>IITEUACC/25-26/02</b> : Meeting with MP-Haridwar...</p>
+                <p><b>IITR-EU/2024-25/82</b>: Diwali Incentive for Year 2025...</p>
+                <p><b>IITR-EU/2024-25/81</b>: Leave Request for Id-Ul-Milad..</p>
+		<p><b>IITR-EU/2024-25/80</b>: Change in JTS (Gr.B) Exam pattern under VBPS</p>
+		<p><b>IITR-EU/2024-25/79</b>: Publishing VBPS Advertisement</p>
+		<p><b>IITR-EU/2024-25/78</b>: </p>
+		<p><b>IITR-EU/2024-25/77</b>: </p>
+		<p><b>IITR-EU/2024-25/76</b>: Multistory Apartment for Employees </p>
+		<p><b>IITR-EU/2024-25/75</b>: Renovation of Lord Shiva Temple near ICC</p>
+		<p><b>IITR-EU/2024-25/74</b>: </p>
+                
+            </div>
+        </div>
+    </div>
+
+    <div class="right-section">
+        <h2>President`s Message</h2>
+        <p>
+            Respected Colleagues,
+            Congratulations on another year full of excitement and achievements. Together, we have achieved epitome of success and well being. With your support, we will bring our beloved Employees to greater professional heights and well being.   
+        </p>
+	<p><a href="downloads/membership.pdf"> Click here for IITREU Membership Form</a></p>
+        <div class="slideshow">
+            <div class="slide-track"></div>
+            <div class="dots"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+// === Image Auto Loader ===
+const imageFolder = "images/"; // change to your folder
+const imageFiles = ["News1.jpg", "News2.jpg", "News3.jpg", "News4.jpg", "News5.jpg", "News6.jpg", "News7.jpg", "News8.jpg"]; // add/remove images
+
+const track = document.querySelector('.slide-track');
+const dots = document.querySelector('.dots');
+const slideshow = document.querySelector('.slideshow');
+
+imageFiles.forEach((file, index) => {
+    const img = document.createElement('img');
+    img.src = imageFolder + file;
+    track.appendChild(img);
+
+    const dot = document.createElement('span');
+    if(index === 0) dot.classList.add('active');
+    dot.addEventListener('click', () => moveSlide(index));
+    dots.appendChild(dot);
+});
+
+let currentIndex = 0;
+let slideInterval = null;
+
+function moveSlide(index){
+    currentIndex = index;
+    track.style.transform = `translateX(-${index * 100}%)`;
+    updateDots();
+}
+
+function updateDots(){
+    document.querySelectorAll('.dots span').forEach((d,i)=>{
+        d.classList.toggle('active', i === currentIndex);
+    });
+}
+
+function startSlideshow(){
+    stopSlideshow();
+    slideInterval = setInterval(() => {
+        currentIndex = (currentIndex + 1) % imageFiles.length;
+        moveSlide(currentIndex);
+    }, 2000);
+}
+
+function stopSlideshow(){
+    if(slideInterval) clearInterval(slideInterval);
+}
+
+// Pause on hover, resume on leave
+slideshow.addEventListener('mouseenter', stopSlideshow);
+slideshow.addEventListener('mouseleave', startSlideshow);
+
+// initialize
+moveSlide(0);
+startSlideshow();
+</script>
+
+<footer class="site-footer">
+    <img src="logo.png" alt="Union Logo" class="logo footer-logo">
+    <h3>IIT Roorkee Employees Union</h3>
+    </br><strong>IIT Roorkee Employees Union Office, Main Building, IIT Roorkee</strong>
+    </br>Phone: 01332-28(4538) | Email: <a href="mailto:iitreu@iitr.ac.in">iitreu@iitr.ac.in</a>
+<p style="font-size: 0.8em;">Developed by : Avinash Chaudhry, JTS, Civil Engineering Department</p>
+<p style="font-size: 0.8em;">Suggestions Welcome : iitreu@iitr.ac.in, avinash.mic@iitr.ac.in, sachin.mte2019@iitr.ac.in</p>
+
+</footer>
+
+</div>
+</body>
+</html>
